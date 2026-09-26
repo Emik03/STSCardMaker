@@ -174,6 +174,7 @@ function setup() {
 	CanvasTooltip = createGraphics(820, 620);
 
 	//#region Images Resize
+    /*
 	ImageResize();
 
 	for (i = 0; i < Icon.Last; i++)
@@ -190,7 +191,7 @@ function setup() {
 	{
 		IconDice[i].resize(28,28);
 	}
-
+    */
 	//#endregion
 
 	CurrentCard = new Card(Color.Red, Type.Attack, Rarity.Starter, "", false);
@@ -344,14 +345,14 @@ function draw() {
 	if (ButtonToggleUpgradeEnergy.state && ButtonToggleEnergy.state)
 		{
 			image(ManaGemUpgrade[CurrentManaColor],
-				42,
-				4,
-				(CurrentCardMana.width * .9),
-				(CurrentCardMana.height * .9))
+				40,
+				0,
+				(CurrentCardMana.width * .5),
+				(CurrentCardMana.height * .5))
 				;
 		}
 	tint(255);
-	image(CurrentCardMana, 48 - 1, 10 - 2, CurrentCardMana.width * .8,CurrentCardMana.height * .8);
+	image(CurrentCardMana, 48 - 1, 10 - 2, CurrentCardMana.width * .4,CurrentCardMana.height * .4);
 	ButtonDraw();
 
 	fill(0);
@@ -425,13 +426,12 @@ function FrameUpdate() {
 	CanvasCard.textFont(fontKreon);
 	textSize(23);
 
-	CanvasCard.image(CurrentCardBackground, 0, 0);
-	CanvasCard.image(CurrentCardFrame, 0, 0);
+	CanvasCard.image(CurrentCardBackground, 0, 0, 350, 457);
+	CanvasCard.image(CurrentCardFrame, 0, 0, 350, 457);
 
 
 	if (ButtonToggleEnergy.state) {
-		CanvasCard.image(CurrentCardMana, 0-5
-		, 0);
+		CanvasCard.image(CurrentCardMana, 0-5, 0, 350, 457);
 	}
 
 
@@ -450,7 +450,7 @@ function UpdateGlow() {
 	//print("GLOW");
 	
 	CanvasGlow.clear();
-	CanvasGlow.image(CanvasCard, 15, 20);
+	CanvasGlow.image(CanvasCard, 15, 20, 350, 457);
 	CanvasGlow.filter(THRESHOLD, 10);
 	CanvasGlow.filter(INVERT);
 	CanvasGlow.filter(BLUR, 8);
@@ -657,7 +657,9 @@ function UpdateText() {
 					CanvasCard.image(
 						CardMap.get(ColorString[CurrentCard.Color] + "ManaGem"),
 						177.6 - rows[z].len / 2 + coeff,
-						324 - 13.5 * (numOfRows - 1) + z * 28+2
+						324 - 13.5 * (numOfRows - 1) + z * 28+2,
+						28,
+						28
 					);
 				} else if (rows[z].chars[k].colored == 9) {
 
@@ -700,7 +702,9 @@ function UpdateText() {
 					CanvasCard.image(
 						CurrentIcon,
 						177.6 - rows[z].len / 2 + coeff,
-						324 - 13.5 * (numOfRows - 1) + z * 28+2
+						324 - 13.5 * (numOfRows - 1) + z * 28+2,
+						28,
+						28
 					);
 				} else {
 					//stroke(52, 41, 41);
