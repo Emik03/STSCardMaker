@@ -140,9 +140,11 @@ function preload() {
 		Icons[i] = loadImage("icon/" + IconString[i] + ".png")
 	}
 
-	for (i = 1; i < 7; i++)
+	const diceIcons = ["1", "2", "3", "4", "5", "6", /*"7", "8", "9", */ "a", "b", /*"c", "d", "e", "f"*/]
+
+	for (let i in diceIcons)
 	{
-		IconDice[i] = loadImage("icon/D" + i + ".png");
+		IconDice[diceIcons[i]] = loadImage("icon/D" + diceIcons[i] + ".png");
 	}
 
 	Icons[Icon.Dice] = IconDice;
@@ -174,6 +176,7 @@ function setup() {
 	CanvasTooltip = createGraphics(820, 620);
 
 	//#region Images Resize
+    /*
 	ImageResize();
 
 	for (i = 0; i < Icon.Last; i++)
@@ -190,7 +193,7 @@ function setup() {
 	{
 		IconDice[i].resize(28,28);
 	}
-
+    */
 	//#endregion
 
 	CurrentCard = new Card(Color.Red, Type.Attack, Rarity.Starter, "", false);
@@ -201,7 +204,8 @@ function setup() {
 	CurrentManaColor = Color.Red;
 
 	TextArea = createElement("textarea");
-	TextArea.attribute("rows", 5);
+	//TextArea.attribute("rows", 5);
+	TextArea.attribute("rows", 6);
 	TextArea.attribute("cols", 42);
 	TextArea.style("resize", "none");
 	TextArea.position(465, 42);
@@ -209,7 +213,7 @@ function setup() {
 
 	TextArea.elt.value = "Card >Text< @";
 
-	for (z = 0; z <= 4; z++) {
+	for (z = 0; z <= 5; z++) {
 		rows.push(new Row());
 	}
 
@@ -344,14 +348,14 @@ function draw() {
 	if (ButtonToggleUpgradeEnergy.state && ButtonToggleEnergy.state)
 		{
 			image(ManaGemUpgrade[CurrentManaColor],
-				42,
-				4,
-				(CurrentCardMana.width * .9),
-				(CurrentCardMana.height * .9))
+				40,
+				0,
+				(CurrentCardMana.width * .5),
+				(CurrentCardMana.height * .5))
 				;
 		}
 	tint(255);
-	image(CurrentCardMana, 48 - 1, 10 - 2, CurrentCardMana.width * .8,CurrentCardMana.height * .8);
+	image(CurrentCardMana, 48 - 1, 10 - 2, CurrentCardMana.width * .4,CurrentCardMana.height * .4);
 	ButtonDraw();
 
 	fill(0);
@@ -425,13 +429,12 @@ function FrameUpdate() {
 	CanvasCard.textFont(fontKreon);
 	textSize(23);
 
-	CanvasCard.image(CurrentCardBackground, 0, 0);
-	CanvasCard.image(CurrentCardFrame, 0, 0);
+	CanvasCard.image(CurrentCardBackground, 0, 0, 350, 457);
+	CanvasCard.image(CurrentCardFrame, 0, 0, 350, 457);
 
 
 	if (ButtonToggleEnergy.state) {
-		CanvasCard.image(CurrentCardMana, 0-5
-		, 0);
+		CanvasCard.image(CurrentCardMana, 0-5, 0, 350, 457);
 	}
 
 
@@ -450,7 +453,7 @@ function UpdateGlow() {
 	//print("GLOW");
 	
 	CanvasGlow.clear();
-	CanvasGlow.image(CanvasCard, 15, 20);
+	CanvasGlow.image(CanvasCard, 15, 20, 350, 457);
 	CanvasGlow.filter(THRESHOLD, 10);
 	CanvasGlow.filter(INVERT);
 	CanvasGlow.filter(BLUR, 8);
@@ -461,7 +464,7 @@ function UpdateName() {
 	//fill(91, 91, 91);
 	CanvasCard.fill(91, 91, 91);
 	//textSize(17);
-	CanvasCard.textSize(17);
+	CanvasCard.textSize(NameInput.value().match("[\u0400-\u04FF]") ? 14 : 17);
 	//textFont(fontKreonBold);
 	CanvasCard.textFont(fontKreonBold);
 	//stroke(91, 91, 91);
@@ -470,7 +473,7 @@ function UpdateName() {
 	CanvasCard.strokeWeight(0.4);
 
 	CanvasCard.textAlign(CENTER);
-	CanvasCard.text(InputType.value(), 180, 262)
+	CanvasCard.text(InputType.value(), 180, 263 + CurrentCard.Type)
 	CanvasCard.textAlign(LEFT);
 
 	textSize(24);
@@ -488,14 +491,19 @@ function UpdateName() {
 
 	//fill(95, 94, 92);
 	CanvasCard.fill(95, 94, 92);
-	for (d = 0; d < Name.length; d++) {
 
-		CanvasCard.textSize(24);
+	const canvasCardTextSize = ["Cosmic Indifference", "Child of the Stars", "Manifest Authority", "Heirloom Hammer", "Decisions, Decisions", "Forbidden Grimoire"]
+		.includes(NameInput.value()) ? 21 :
+		NameInput.value().match("[\u0400-\u04FF]") ? 29 - NameInput.value().length / 5 * 3 :
+		24;
+
+	CanvasCard.textSize(canvasCardTextSize);
+	for (d = 0; d < Name.length; d++) {
 		CanvasCard.stroke(0, 0, 0, 60);
 		CanvasCard.strokeWeight(4);
-		CanvasCard.text(Name[d], 182 - NameLength / 2 + coeff, 68);
+		CanvasCard.text(Name[d], 182 - NameLength / 2 * (CanvasCard.textSize() / 24) + coeff, 68);
 
-		coeff = coeff + textWidth(Name[d]) + 2;
+		coeff = coeff + textWidth(Name[d]) * (CanvasCard.textSize() / 24) + 2;
 	}
 
 	coeff = 0;
@@ -505,14 +513,13 @@ function UpdateName() {
 		CanvasCard.fill(252, 248, 234);
 	}
 
-
 	CanvasCard.stroke(91, 86, 81);
 	CanvasCard.strokeWeight(4);
-	CanvasCard.textSize(24);
+	CanvasCard.textSize(canvasCardTextSize);
 	for (d = 0; d < Name.length; d++) {
 		//text(Name[d], 199-NameLength/2+coeff, 146);
-		CanvasCard.text(Name[d], 179 - NameLength / 2 + coeff,65);
-		coeff = coeff + textWidth(Name[d]) + 2;
+		CanvasCard.text(Name[d], 179 - NameLength / 2 * (CanvasCard.textSize() / 24) + coeff, 65);
+		coeff = coeff + textWidth(Name[d]) * (CanvasCard.textSize() / 24) + 2;
 	}
 
 	CurrentCard.Name = NameInput.value();
@@ -546,7 +553,10 @@ function UpdateEnergy() {
 			EnergyX = 0;
 			EnergyY = 0;
 
-			if (Energy === "2") {
+			
+			if (NameInput.value().match("[\u0400-\u04FF]")) {
+				EnergyX = Energy === "X" ? 5.5 : 4;
+			} else if (Energy === "2") {
 				EnergyX = 3;
 				EnergyY = 1;
 			} else if (Energy === "3") {
@@ -568,7 +578,6 @@ function UpdateEnergy() {
 			} else if (Energy === "0") {
 				EnergyX = 4.0;
 			}
-
 
 			//ENERGY NUMBER
 			CanvasCard.stroke(100, 165);
@@ -623,7 +632,26 @@ function UpdateText() {
 	//textFont(fontKreon);
 	CanvasCard.textFont(fontKreon);
 	//textSize(25);
-	CanvasCard.textSize(25);
+	const offsets = {
+		"Bombardment": -3,
+		"Forbidden Grimoire": -3,
+		"Photon Cut": 0,
+		"Largesse": 0,
+		"Seven Stars": 7,
+		"\u0417\u0430\u043F\u0440\u0435\u0442\u043D\u044B\u0439\u0020\u0433\u0440\u0438\u043C\u0443\u0430\u0440": -2,
+		"\u0418\u0441\u0442\u043E\u0449\u0430\u044E\u0449\u0435\u0435\u0020\u043A\u0430\u0441\u0430\u043D\u0438\u0435": -2,
+		"\u0426\u0430\u0440\u0441\u0442\u0432\u043E\u0020\u043C\u0435\u0440\u0442\u0432\u044B\u0445": -4,
+		"\u041F\u0440\u0435\u0432\u0440\u0430\u0449\u0435\u043D\u0438\u0435": -4,
+	}
+
+	const canvasCardFontSizeOffset = offsets[NameInput.value()] ?? 0;
+
+	const canvasCardFontSize = NameInput.value().match("[\u0400-\u04FF]") ? 22 : 25;
+
+	CanvasCard.textSize(canvasCardFontSizeOffset + canvasCardFontSize);
+
+	//console.log(offsets, canvasCardFontSizeOffset, canvasCardFontSize)
+
 	for (let z = 0; z < numOfRows; z++) {
 
 
@@ -635,7 +663,7 @@ function UpdateText() {
 
 				if (rows[z].chars[k].colored == 8)
 					{
-						//Gold Number;
+					//Gold Number;
 						CanvasCard.stroke(52, 41, 41);
 						CanvasCard.strokeWeight(1);
 
@@ -645,10 +673,10 @@ function UpdateText() {
 						CanvasCard.text(
 							rows[z].chars[k].char,
 							(180.9 - 4 - rows[z].len / 2 + coeff) - 1,
-							(347.6 - 13.5 * (numOfRows - 1) + z * 28) - 3+2
+							(347.6 - 13.5 * (numOfRows - 1) * (CanvasCard.textSize() / 25) + z * 28 * (CanvasCard.textSize() / 25)) - 3 + 2
 						);		
 						CanvasCard.textAlign(LEFT);
-						CanvasCard.textSize(25);			
+						CanvasCard.textSize(CanvasCard.textSize());			
 						continue;
 					};
 
@@ -656,16 +684,16 @@ function UpdateText() {
 					//image(CardMap.get(CardColor.value()+"ManaGem"), 197.6-rows[z].len/2+coeff, 404-13.5*(numOfRows-1)+z*28);
 					CanvasCard.image(
 						CardMap.get(ColorString[CurrentCard.Color] + "ManaGem"),
-						177.6 - rows[z].len / 2 + coeff,
-						324 - 13.5 * (numOfRows - 1) + z * 28+2
+						177.6 - rows[z].len / 2 * (CanvasCard.textSize() / 25) + coeff,
+						324 - 13.5 * (numOfRows - 1) * (CanvasCard.textSize() / 25) + z * 28 * (((CanvasCard.textSize() / 2) + 12.5) / 25) + 2,
+						CanvasCard.textSize() + 3,
+						CanvasCard.textSize() + 3
 					);
 				} else if (rows[z].chars[k].colored == 9) {
 
 					let CurrentIcon = Icons[Icon.Attack];
 
-					if (CurrChar == 1 || CurrChar == 2 ||
-						CurrChar == 3 || CurrChar == 4 ||
-						CurrChar == 5 || CurrChar == 6 )
+					if (["1", "2", "3", "4", "5", "6", /*"7", "8", "9",*/ "a", "b", "c", "d", "e",/* "f"*/].includes(CurrChar))
 					{
 						CurrentIcon = IconDice[CurrChar]
 					}
@@ -696,11 +724,18 @@ function UpdateText() {
 							}
 						}
 					}
-					
+
+					const size = ["a", "b", "c", "d", "e", "f"].includes(CurrChar)
+						? undefined
+						: CanvasCard.textSize() + 3
+
 					CanvasCard.image(
 						CurrentIcon,
-						177.6 - rows[z].len / 2 + coeff,
-						324 - 13.5 * (numOfRows - 1) + z * 28+2
+						177.6 - rows[z].len / 2 * (CanvasCard.textSize() / 25) + coeff,
+						//324 - 13.5 * (numOfRows - 1) * (CanvasCard.textSize() / 25) + z * 28 * (((CanvasCard.textSize() / 2) + 12.5) / 22) + -3,
+						324 - 13.5 * (numOfRows - 1) * (CanvasCard.textSize() / 25) + z * 28 * (((CanvasCard.textSize() / 2) + 12.5) / 25) + 2,
+						size,
+						size
 					);
 				} else {
 					//stroke(52, 41, 41);
@@ -712,8 +747,8 @@ function UpdateText() {
 					//Shadow
 					CanvasCard.text(
 						rows[z].chars[k].char,
-						183.2 - 4 - rows[z].len / 2 + coeff,
-						349.3 - 13.5 * (numOfRows - 1) + z * 28+2
+						183.2 - 4 - rows[z].len / 2 * (CanvasCard.textSize() / 25) + coeff,
+						349.3 - 13.5 * (numOfRows - 1) * (CanvasCard.textSize() / 25) + z * 28 * (CanvasCard.textSize() / 25) + 2
 					);
 
 					cc = TextColor[rows[z].chars[k].colored];
@@ -724,17 +759,17 @@ function UpdateText() {
 					//Left I Think
 					CanvasCard.text(
 						rows[z].chars[k].char,
-						180.9 - 4 - rows[z].len / 2 + coeff,
-						347.6 - 13.5 * (numOfRows - 1) + z * 28+2
+						180.9 - 4 - rows[z].len / 2 * (CanvasCard.textSize() / 25) + coeff,
+						347.6 - 13.5 * (numOfRows - 1) * (CanvasCard.textSize() / 25) + z * 28 * (CanvasCard.textSize() / 25) + 2
 					);
 					//I don't know
 					CanvasCard.text(
 						rows[z].chars[k].char,
-						181.2 - 4 - rows[z].len / 2 + coeff,
-						347.8 - 13.5 * (numOfRows - 1) + z * 28 +2
+						181.2 - 4 - rows[z].len / 2 * (CanvasCard.textSize() / 25) + coeff,
+						347.8 - 13.5 * (numOfRows - 1) * (CanvasCard.textSize() / 25) + z * 28 * (CanvasCard.textSize() / 25) + 2
 					);
 				}
-				coeff = coeff + textWidth(rows[z].chars[k].char) + 0.2;
+				coeff = coeff + textWidth(rows[z].chars[k].char) * (CanvasCard.textSize() / 25) + 0.2;
 			}
 		}
 	}
@@ -744,7 +779,8 @@ function UpdateText() {
 
 function PreTextUpdate() {
 	let allText = split(TextArea.elt.value, "\n");
-	numOfRows = allText.length > 5 ? 5 : allText.length;
+	//numOfRows = allText.length > 5 ? 5 : allText.length;
+	numOfRows = allText.length > 6 ? 6 : allText.length;
 
 	for (p = 0; p < numOfRows; p++) {
 		let str = allText[p];
@@ -944,10 +980,13 @@ function ChangeColor(ColorToChange) {
 }
 
 function ChangeRarity(RarityToChange) {
+	if (RarityButtons[CurrentCard.Rarity])
+		RarityButtons[CurrentCard.Rarity].enabled = true;
 
-	RarityButtons[CurrentCard.Rarity].enabled = true;
 	CurrentCard.Rarity = RarityToChange;
-	RarityButtons[CurrentCard.Rarity].enabled = false;
+
+	if (RarityButtons[CurrentCard.Rarity])
+		RarityButtons[CurrentCard.Rarity].enabled = false;
 
 	UpdateBorder();
 	changeCardFrame();
@@ -956,11 +995,15 @@ function ChangeRarity(RarityToChange) {
 }
 
 function ChangeType(TypeToChange) {
-	
-	TypeButtons[CurrentCard.Type].enabled = true;
+
+	if (TypeButtons[CurrentCard.Type])
+		TypeButtons[CurrentCard.Type].enabled = true;
+
 	CurrentCard.Type = TypeToChange;
-	TypeButtons[CurrentCard.Type].enabled = false;
-	
+
+	if (TypeButtons[CurrentCard.Type])
+		TypeButtons[CurrentCard.Type].enabled = false;
+
 	
 	if (CurrentCard.Color != Color.Status && CurrentCard.Color != Color.Curse)
 		InputType.value(TypeString[CurrentCard.Type]);
