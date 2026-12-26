@@ -44,7 +44,7 @@ if (rows[z].chars[k].colored === 1) {
 	CanvasCard.fill(214, 80, 80);
 } else {
 	fill(249, 242, 230);
-	CanvasCard.fill(249, 242, 230);	
+	CanvasCard.fill(249, 242, 230);
 }*/
 const TextColor = [
 	[249, 242, 230],
@@ -162,7 +162,7 @@ function setup() {
 	pixelDensity(3.0);
 	//Main Canvas
 	Canvas = createCanvas(820, 620);
-	//Card 
+	//Card
 	CanvasCard = createGraphics(350, 455);
 	//Image / Art
 	CanvasArt = createGraphics(265, 200);
@@ -372,7 +372,7 @@ function draw() {
 		}
 		else
 		text("Name:", 200, 32)
-	
+
 	fill(133, 214, 40);
 	text("#G#", 480, 24);
 
@@ -386,7 +386,7 @@ function draw() {
 	text("^R^", 640, 24);
 
 	noStroke();
-	
+
 	ImageDraw();
 	fill(255);
 	if (CardArt == null)
@@ -446,12 +446,12 @@ function FrameUpdate() {
 }
 
 function UpdateGlow() {
-	
+
 	if (!CurrentCard.IsGlowing)
 		return;
-	
+
 	//print("GLOW");
-	
+
 	CanvasGlow.clear();
 	CanvasGlow.image(CanvasCard, 15, 20, 350, 457);
 	CanvasGlow.filter(THRESHOLD, 10);
@@ -553,7 +553,7 @@ function UpdateEnergy() {
 			EnergyX = 0;
 			EnergyY = 0;
 
-			
+
 			if (NameInput.value().match("[\u0400-\u04FF]")) {
 				EnergyX = Energy === "X" ? 5.5 : 4;
 			} else if (Energy === "2") {
@@ -633,6 +633,7 @@ function UpdateText() {
 	CanvasCard.textFont(fontKreon);
 	//textSize(25);
 	const offsets = {
+		"Orbit": -3,
 		"Bombardment": -3,
 		"Forbidden Grimoire": -3,
 		"Photon Cut": 0,
@@ -674,9 +675,9 @@ function UpdateText() {
 							rows[z].chars[k].char,
 							(180.9 - 4 - rows[z].len / 2 + coeff) - 1,
 							(347.6 - 13.5 * (numOfRows - 1) * (CanvasCard.textSize() / 25) + z * 28 * (CanvasCard.textSize() / 25)) - 3 + 2
-						);		
+						);
 						CanvasCard.textAlign(LEFT);
-						CanvasCard.textSize(CanvasCard.textSize());			
+						CanvasCard.textSize(CanvasCard.textSize());
 						continue;
 					};
 
@@ -704,7 +705,7 @@ function UpdateText() {
 						{
 							if (parseInt(rows[z].chars[k + 1].char) != NaN)
 							{
-								
+
 								rows[z].chars[k + 1].colored = 8;
 
 							}
@@ -900,18 +901,18 @@ function ToggleEnergy(NewState){
 function ToggleEnergyUpgrade(newState)
 {
 	UpdateBorder();
-	FrameUpdate();	
+	FrameUpdate();
 }
 
 function ToggleCardUpgrade (newState) {
 
 	CurrentCard.IsUpgraded = newState;
-	
+
 	UpdateBorder();
 	FrameUpdate();
 	if (newState)
 	{
-		UpdateGlow();	
+		UpdateGlow();
 	}
 }
 
@@ -920,8 +921,8 @@ function ToggleGlow(newState){
 	FrameUpdate();
 	if (newState)
 	{
-		UpdateGlow();	
-	}	
+		UpdateGlow();
+	}
 }
 
 function ToggleBoardGameMode(newState)
@@ -1004,12 +1005,12 @@ function ChangeType(TypeToChange) {
 	if (TypeButtons[CurrentCard.Type])
 		TypeButtons[CurrentCard.Type].enabled = false;
 
-	
+
 	if (CurrentCard.Color != Color.Status && CurrentCard.Color != Color.Curse)
 		InputType.value(TypeString[CurrentCard.Type]);
 
 	print(CurrentCard.IsGlowing)
-	
+
 	UpdateBorder();
 	changeCardFrame();
 
@@ -1029,16 +1030,16 @@ function changeCardFrame() {
 		CurrentManaColor = Color.Colorless;
 		CurrentCardBackground = ColorlessSkillBackground;
 		CurrentCardFrame = CardMap.get(RarityStr + "SkillFrame");
-		
+
 	} else if (CurrentCard.Color == Color.Curse) {
-		
+
 		CurrentCardMana = ColorlessMana;
 		CurrentManaColor = Color.Colorless;
 		CurrentCardBackground = CardMap.get(
 			ColorStr + TypeStr + "Background"
 		);
 		CurrentCardFrame = CardMap.get(RarityStr + TypeStr + "Frame");
-	
+
 	} else {
 		CurrentCardMana = CardMap.get(ColorStr + "Mana");
 		CurrentManaColor = CurrentCard.Color;
@@ -1088,7 +1089,7 @@ function ImageDraw() {
 
 	if (CardArt != null) {
 		CanvasArt.clear();
-		CanvasArt.image(CardArt,			
+		CanvasArt.image(CardArt,
 			ArtXPosition.value() + 265 / 2,
 			ArtYPosition.value() + 100,
 			265 * (SliderZoom.value() / 100),
@@ -1112,7 +1113,7 @@ function ImageDraw() {
 			}
 			else if (keyIsDown(DOWN_ARROW)){
 				ArtYPosition.value(ArtYPosition.value() + 2);
-			}	
+			}
 		}
 	}
 
@@ -1123,7 +1124,7 @@ function updateArt(){
 
 	if (CardArt != null) {
 		CanvasDownload.image(
-			CanvasArt,			
+			CanvasArt,
 			65 - 15,
 			80 - 20
 		);
@@ -1155,7 +1156,7 @@ function addArt(file) {
 		ButtonCenterY.visible = true;
 		ButtonCenterZoom.visible = true;
 
-		
+
 		CanvasArt.clear();
 	} else {
 		CardArt = null;
@@ -1197,7 +1198,7 @@ function DownloadPng() {
 	//imagePng = null;
 	let downloadName = NameInput.value();
 	downloadName = downloadName + (CurrentCard.IsUpgraded ? " plus" : "");
-	
+
 	updateArt();
 
 	if (CurrentCard.HasBorder)
@@ -1209,14 +1210,14 @@ function DownloadPng() {
 			}
 		if (CardArt != null) {
 			CanvasDownloadWithBorder.image(
-				CanvasArt,			
+				CanvasArt,
 				60 - 2,
 				80,
 			);
 		}
 
-	
-	
+
+
 		CanvasDownloadWithBorder.image(CanvasCard, 15 - 2, 20);
 		CanvasDownloadWithBorder.save(downloadName + ".png");
 
@@ -1309,4 +1310,3 @@ function mouseWheel(event){
 function mouseReleased(){
 	DragImage = false;
 }
-
