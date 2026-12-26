@@ -633,11 +633,12 @@ function UpdateText() {
 	CanvasCard.textFont(fontKreon);
 	//textSize(25);
 	const offsets = {
-		"Orbit": -3,
 		"Bombardment": -3,
+		"Orbit": -3,
 		"Forbidden Grimoire": -3,
 		"Photon Cut": 0,
 		"Largesse": 0,
+		"Know Thy Place": 3,
 		"Seven Stars": 7,
 		"\u0417\u0430\u043F\u0440\u0435\u0442\u043D\u044B\u0439\u0020\u0433\u0440\u0438\u043C\u0443\u0430\u0440": -2,
 		"\u0418\u0441\u0442\u043E\u0449\u0430\u044E\u0449\u0435\u0435\u0020\u043A\u0430\u0441\u0430\u043D\u0438\u0435": -2,
