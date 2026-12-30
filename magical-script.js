@@ -87,8 +87,8 @@ async function processDefs(defs) {
     const costsStars = card.Stars !== "0";
     costElem.value = costsStars ? card.Stars : card.Energy
 
-    //ChangeColor(costsStars ? Color.Red : Color.Purple)
-    ChangeColor(costsStars ? Color.Red : Color.Green)
+    ChangeColor(costsStars ? Color.Red : Color.Purple)
+    //ChangeColor(costsStars ? Color.Red : Color.Green)
 
     if (card.Stars !== "0" && card.Energy !== "0")
       throw new Error(`${name}: Both Stars and Energy are non-zero`)
