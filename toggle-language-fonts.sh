@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
-if [ -e assets/Kreon.eng.ttf ]; then
-    mv assets/Kreon.ttf assets/Kreon.rus.ttf
-    mv assets/Kreon-Bold.ttf assets/Kreon-Bold.rus.ttf
-    mv assets/Kreon.eng.ttf assets/Kreon.ttf
-    mv assets/Kreon-Bold.eng.ttf assets/Kreon-Bold.ttf
+path="$(dirname "$(realpath "$0")")"
+
+if [ -e "$path/assets/Kreon.eng.ttf" ]; then
+    mv "$path/assets/Kreon.ttf" "$path/assets/Kreon.rus.ttf"
+    mv "$path/assets/Kreon-Bold.ttf" "$path/assets/Kreon-Bold.rus.ttf"
+    mv "$path/assets/Kreon.eng.ttf" "$path/assets/Kreon.ttf"
+    mv "$path/assets/Kreon-Bold.eng.ttf" "$path/assets/Kreon-Bold.ttf"
     echo "Switched from Russian -> English"
 else
-    mv assets/Kreon.ttf assets/Kreon.eng.ttf
-    mv assets/Kreon-Bold.ttf assets/Kreon-Bold.eng.ttf
-    mv assets/Kreon.rus.ttf assets/Kreon.ttf
-    mv assets/Kreon-Bold.rus.ttf assets/Kreon-Bold.ttf
+    mv "$path/assets/Kreon.ttf" "$path/assets/Kreon.eng.ttf"
+    mv "$path/assets/Kreon-Bold.ttf" "$path/assets/Kreon-Bold.eng.ttf"
+    mv "$path/assets/Kreon.rus.ttf" "$path/assets/Kreon.ttf"
+    mv "$path/assets/Kreon-Bold.rus.ttf" "$path/assets/Kreon-Bold.ttf"
     echo "Switched from English -> Russian"
 fi
